@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ACH & Wire Fraud – Branching Sales Case Graph</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 2rem;
+      line-height: 1.6;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p.subtitle {
+      color: #475569;
+      max-width: 900px;
+      margin-bottom: 2rem;
+    }
+
+    .case {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+      border-left: 5px solid #2563eb;
+    }
+
+    .intro {
+      border-left-color: #0ea5e9;
+    }
+
+    .question {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .intent {
+      font-size: 0.9rem;
+      color: #64748b;
+      font-style: italic;
+      margin-top: 0.25rem;
+    }
+
+    .answers {
+      margin-top: 1rem;
+    }
+
+    button {
+      background: #e2e8f0;
+      border: none;
+      padding: 0.5rem 1rem;
+      margin-right: 0.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    button:hover {
+      background: #c7d2fe;
+    }
+
+    .branch {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #f1f5f9;
+      border-radius: 8px;
+      border-left: 4px solid #16a34a;
+    }
+
+    .followup {
+      margin-bottom: 0.75rem;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: #475569;
+    }
+  </style>
+
+  <script>
+    function showBranch(branchId) {
+      const branches = document.querySelectorAll('.branch');
+      branches.forEach(b => b.style.display = 'none');
+      document.getElementById(branchId).style.display = 'block';
+    }
+  </script>
+</head>
+
+<body>
+
+<h1>ACH & Wire Fraud – Branching Sales Case Graph</h1>
+<p class="subtitle">
+  End-to-end call flow with a strong opener, modern fraud framing, and
+  dependent discovery paths based on prospect responses.
+</p>
+
+<!-- INTRO -->
+<div class="case intro">
+  <div class="question">
+    Call Intro / Permission-Based Hook
+  </div>
+  <div class="followup">
+    “Hey {{Name}}, this is Cici from Eftsure.  
+    I know I’m calling you out of the blue — do you mind if I take 30 seconds to explain why,
+    and If it’s not a fit, no worries at all.”
+  </div>
+  <div class="intent">
+    Intent: Earn permission, lower resistance, sound confident.
+  </div>
+</div>
+
+<!-- CONTEXT SET -->
+<div class="case">
+  <div class="question">
+    Context & Relevance Setup
+  </div>
+  <div class="followup">
+    “I’ve been speaking with a lot of AP and finance teams about payment fraud.  
+    Before I go any further — are you still sending ACH or wire payments regularly,
+    or are you leaning more on checks right now?”
+  </div>
+  <div class="intent">
+    Intent: Confirm relevance and establish domain credibility.
+  </div>
+</div>
+
+<!-- CASE 1 -->
+<div class="case">
+  <div class="question">
+    “Most teams I speak with use bank controls like Positive Pay or EWS,
+    paired with internal approvals. I’m guessing you’re doing something similar?”
+  </div>
+  <div class="intent">
+    Intent: Normalize controls and prompt agreement.
+  </div>
+
+  <div class="answers">
+    <button onclick="showBranch('case1-yes')">Yes</button>
+    <button onclick="showBranch('case1-maybe')">Somewhat</button>
+    <button onclick="showBranch('case1-no')">Not really</button>
+  </div>
+
+  <div id="case1-yes" class="branch">
+    <div class="followup">
+      “If a vendor email was compromised and requested new bank details,
+      what part of that process would actually stop it?”
+    </div>
+    <div class="note">
+      → Test real effectiveness, not surface controls.
+    </div>
+  </div>
+
+  <div id="case1-maybe" class="branch">
+    <div class="followup">
+      “Who usually handles verification — and what happens if they’re out
+      or under time pressure?”
+    </div>
+    <div class="note">
+      → Expose human dependency.
+    </div>
+  </div>
+
+  <div id="case1-no" class="branch">
+    <div class="followup">
+      “That’s actually what attackers target first — would it be helpful
+      if I shared what we’re seeing across similar companies?”
+    </div>
+    <div class="note">
+      → Permission-based education.
+    </div>
+  </div>
+</div>
+
+<!-- CASE 2 -->
+<div class="case">
+  <div class="question">
+    “Have you seen vendor banking detail change requests recently?”
+  </div>
+  <div class="intent">
+    Intent: Identify real-world fraud triggers.
+  </div>
+
+  <div class="answers">
+    <button onclick="showBranch('case2-yes')">Yes</button>
+    <button onclick="showBranch('case2-maybe')">Not sure</button>
+    <button onclick="showBranch('case2-no')">No</button>
+  </div>
+
+  <div id="case2-yes" class="branch">
+    <div class="followup">
+      “How are those changes verified before any payment is released?”
+    </div>
+    <div class="note">
+      → Reveal verification gaps.
+    </div>
+  </div>
+
+  <div id="case2-maybe" class="branch">
+    <div class="followup">
+      “That uncertainty is usually where fraud slips through —
+      would it help to see what abnormal behavior looks like?”
+    </div>
+    <div class="note">
+      → Turn ambiguity into urgency.
+    </div>
+  </div>
+
+  <div id="case2-no" class="branch">
+    <div class="followup">
+      “That’s good — statistically that’s often right before the first attempt.
+      Are you open to a quick risk check?”
+    </div>
+    <div class="note">
+      → Reframe ‘no’ as timing risk.
+    </div>
+  </div>
+</div>
+
+<!-- CASE 3 -->
+<div class="case">
+  <div class="question">
+    “If a fraudulent wire went out today, who would own that internally?”
+  </div>
+  <div class="intent">
+    Intent: Create accountability and emotional weight.
+  </div>
+
+  <div class="answers">
+    <button onclick="showBranch('case3-clear')">Clear owner</button>
+    <button onclick="showBranch('case3-unclear')">Not sure</button>
+  </div>
+
+  <div id="case3-clear" class="branch">
+    <div class="followup">
+      “Have they been asking for additional preventative controls yet?”
+    </div>
+    <div class="note">
+      → Align with internal pressure.
+    </div>
+  </div>
+
+  <div id="case3-unclear" class="branch">
+    <div class="followup">
+      “That lack of ownership is usually what auditors flag after an incident.”
+    </div>
+    <div class="note">
+      → Introduce compliance risk.
+    </div>
+  </div>
+</div>
+
+<!-- CASE 4 -->
+<div class="case">
+  <div class="question">
+    “Would it make sense to see if your current controls would actually
+    catch a real fraud attempt?”
+  </div>
+  <div class="intent">
+    Intent: Soft close to meeting.
+  </div>
+
+  <div class="answers">
+    <button onclick="showBranch('case4-yes')">Yes</button>
+    <button onclick="showBranch('case4-maybe')">Maybe later</button>
+    <button onclick="showBranch('case4-no')">No</button>
+  </div>
+
+  <div id="case4-yes" class="branch">
+    <div class="followup">
+      “Perfect — is earlier next week or later this week better
+      for a 15–20 minute walkthrough?”
+    </div>
+  </div>
+
+  <div id="case4-maybe" class="branch">
+    <div class="followup">
+      “Totally fair — what would need to change internally
+      before this becomes a priority?”
+    </div>
+  </div>
+
+  <div id="case4-no" class="branch">
+    <div class="followup">
+      “Understood — would it be alright if I sent a short fraud scenario
+      you can review when timing’s better?”
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
